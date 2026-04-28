@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <link href="../static/style.css" rel="stylesheet" />
+    <title></title>
+</head>
+<body>
+    {%extends "layout.html"%}
+    {%block content%}
+
+    <div class="hero-image">
+        <div class="hero-text">
+            <h1>Fresh from the Farm</h1>
+            <p>Support your local producers today</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Our Local Farms</h2>
+        <ul class="farm-grid">
+            {% for farm in farms %}
+            <li>
+                <a href="/farm/{{farm['ProducerID'] }}">{{ farm['FarmName'] }}</a>
+            </li>
+            {%endfor%}
+        </ul>
+    </div>
+
+    {%endblock%}
+</body>
+</html>

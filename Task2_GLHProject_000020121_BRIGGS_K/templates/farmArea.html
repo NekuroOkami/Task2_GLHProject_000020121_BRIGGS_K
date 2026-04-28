@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <link href="../static/style.css" rel="stylesheet" />
+    <link href="../static/farmarea.css" rel="stylesheet" />
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    {% extends "layout.html" %}
+    {% block content %}
+    <div class="container">
+
+        <header class="farm-header">
+            <span class="location-tag"> {{ farm['Location'] }}</span>
+            <h1>{{ farm['FarmName'] }}</h1>
+            <p class="farm-bio">{{ farm['Bio'] }}</p>
+        </header>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Our Fresh Products</h3>
+            <a href="{{ url_for('checkout') }}" class="basket-link"> View Basket</a>
+        </div>
+
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-card">
+                <div class="product-name">{{ p['ProductName'] }}</div>
+                <div class="product-price">£{{ p['UnitPrice'] }}</div>
+                <div class="product-meta">
+                    Per {{ p['UnitMeasure'] }} - {{ p['StockLevel'] }} in stock
+                </div>
+
+                <form action="{{ url_for('add_to_basket', product_id=p['ProductID']) }}" method="POST">
+                    {% if p['StockLevel'] > 0 %}
+                    <button type="submit" class="btn btn-primary">Add to Basket</button>
+                    {% else %}
+                    <button type="button" class="btn" disabled>Out of Stock</button>
+                    {% endif %}
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+    {% endblock %}
+
+</body>
+</html>

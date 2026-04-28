@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <link href="../static/style.css" rel="stylesheet" />
+    <link href="../static/myAccount.css" rel="stylesheet" />
+    <title></title>
+</head>
+<body>
+    {% extends "layout.html" %}
+    {% block content %}
+
+    <div class="account-wrapper">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h2>Account Details</h2>
+            </div>
+
+
+            <div class="profile-body">
+                <div class="info-row">
+                    <span class="info-label">Username</span>
+                    <span class="info-value">{{ user['Username'] }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Account Role</span>
+                    <span class="info-value">{{ user['UserRole'] }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">User Reference</span>
+                    <span class="info-value">#{{ user['UserID'] }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Loyalty Balance</span>
+                    <span class="info-value">
+                        <span class="points-badge">{{ user['LoyaltyPoints'] }} Points</span>
+                    </span>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <a href="{{ url_for('home') }}" style="color: #4a90e2; text-decoration: none; font-size: 0.9rem; font-weight: 600;">
+                         Return to Shop
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% endblock %}
+</body>
+</html>

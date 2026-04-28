@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <link href="../static/style.css" rel="stylesheet" />
+    <link href="../static/checkout.css" rel="stylesheet" />
+    <title></title>
+</head>
+<body>
+    {% extends "layout.html" %}
+    {% block content %}
+
+    <div class="checkout-wrapper">
+
+        {% if items %}
+
+        <div class="basket-section">
+            <h2>Your Basket</h2>
+            <table class="basket-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td><strong>{{ item.details.ProductName }}</strong></td>
+                        <td>{{ item.qty }}</td>
+                        <td>£{{ "%.2f"|format(item.item_total) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="action-links">
+                <a href="{{ url_for('home') }}"> Continue Shopping</a>
+                <a href="{{ url_for('clear_basket') }}" class="empty-cart">Empty Basket</a>
+            </div>
+        </div>
+
+        <aside class="summary-card">
+            <h3>Order Summary</h3>
+
+            <form action="{{ url_for('confirm_order') }}" method="POST" onsubmit="return validateOrderMethod()">
+                {% if user['LoyaltyPoints'] >= 100 %}
+                <div class="discount-alert">
+                    <label style="cursor: pointer; display: block;">
+                        <input type="checkbox" id="discount-check" name="use_discount" value="yes" onchange="updateTotal()">
+                        Use 100 points for 10% off!
+                        <div style="font-size: 0.8rem; color: #856404; margin-top: 5px;">
+                            Save £{{ "%.2f"|format(total * 0.1) }} on this order
+                        </div>
+                    </label>
+                </div>
+                {% else %}
+                <p style="font-size: 0.85rem; color: #777; margin-bottom: 20px;">
+                    Earn 100 points to unlock a 10% discount.
+                </p>
+                {% endif %}
+
+                <div class="total-display">
+                    <span>Total</span>
+                    <span>£<span id="display-total">{{ "%.2f"|format(total) }}</span></span>
+                </div>
+
+                <input type="checkbox" id="delivery" name="delivery_marker" value="yes" onclick="toggleMarker('delivery', 'pickup')">
+                Mark order as delivery
+                <br />
+                <input type="checkbox" id="pickup" name="pickup_marker" value="yes"  onclick="toggleMarker('pickup', 'delivery')">
+                Mark order as pick up
+
+                <input type="hidden" name="total" value="{{ total }}" />
+
+                <button type="submit" class="pay-btn">Confirm and Pay</button>
+            </form>
+        </aside>
+
+        {% else %}
+        <div style="grid-column: span 2; text-align: center; padding: 100px 0;">
+            <h2>Your basket is empty</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <br>
+            <a href="{{ url_for('home') }}" class="pay-btn" style="text-decoration: none; display: inline-block; width: auto;">Return to Shop</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+    function updateTotal() {
+        const originalTotal = {{ total }};
+        const display = document.getElementById('display-total');
+        const checkbox = document.getElementById('discount-check');
+
+        if (checkbox && checkbox.checked) {
+            display.innerText = (originalTotal * 0.9).toFixed(2);
+        } else {
+            display.innerText = originalTotal.toFixed(2);
+        }
+    }
+
+    function toggleMarker(clickedId, otherId) {
+        const clickedBox = document.getElementById(clickedId);
+        const otherBox = document.getElementById(otherId);
+
+        if (clickedBox.checked) {
+            otherBox.checked = false;
+        }
+
+        }
+
+        function validateOrderMethod() {
+            const delivery = document.getElementById('delivery')
+            const pickup = document.getElementById('pickup')
+
+            if (!delivery.checked && !pickup.checked) {
+                alert("Please select either 'Delivery' or 'Pick up' before proceeding.")
+                return false;
+            }
+        }
+
+    </script>
+
+
+    {% endblock %}
+</body>
+</html>

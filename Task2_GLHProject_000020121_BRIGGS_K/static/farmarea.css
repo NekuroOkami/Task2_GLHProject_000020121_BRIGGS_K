@@ -1,0 +1,114 @@
+:root {
+    --primary-green: #2e7d32;
+    --light-green: #f1f8e9;
+    --accent-gold: #fbbf24;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --bg-gray: #f9fafb;
+    --white: #ffffff;
+    --border: #e5e7eb;
+}
+.farm-header {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+    .farm-header h1 {
+        color: var(--primary-green);
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+    }
+
+.location-tag {
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+}
+
+.farm-bio {
+    margin-top: 15px;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    max-width: 700px;
+}
+
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+}
+
+.product-card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+.product-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+}
+
+.product-price {
+    color: var(--primary-green);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.product-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary-green);
+    color: white;
+    text-decoration: none;
+}
+
+    .btn-primary:hover {
+        background: #1b5e20;
+    }
+
+    .btn-primary:disabled {
+        background: #d1d5db;
+        cursor: not-allowed;
+    }
+
+.basket-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--primary-green);
+    font-weight: 600;
+    text-decoration: none;
+}
